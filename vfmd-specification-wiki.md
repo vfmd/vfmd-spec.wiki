@@ -1,2 +1,0 @@
-## vfmd specification wiki
-
