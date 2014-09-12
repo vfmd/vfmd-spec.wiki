@@ -304,4 +304,5 @@ vfmd enforces UTF-8 encoding while CommonMark leaves it unspecified.
 However, certain aspects of the CommonMark spec (like link reference lookups)
 seem to require a Unicode-based encoding and knowing what the encoding is.
 So in practice, CommonMark implementations might have to enforce a
-Unicode-based encoding, or obtain the encoding as an input.
+Unicode-based encoding, or auto-detect the encoding, or obtain the
+encoding as an input.
