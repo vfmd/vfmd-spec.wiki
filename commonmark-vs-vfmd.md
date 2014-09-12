@@ -65,7 +65,7 @@ be somewhat different:
 There are some aspects in which both CommonMark and vfmd have picked
 similar ways to diverge from the original Markdown syntax:
 
- 1. Lists:
+ 1. **Lists:**
      -  Both CommonMark and vfmd use a vertical-alignment-based list
         content indentation instead of the [4-space rule]
      -  In ordered lists, the first number is used as the starting
@@ -73,7 +73,7 @@ similar ways to diverge from the original Markdown syntax:
      -  In unordered lists, changing the list bullet character starts
         a new list
      -  Two blank lines can be used to end a list (and all sublists)
- 2. HTML blocks:
+ 2. **HTML blocks:**
      -  In both CommonMark and vfmd, a HTML `div` (or similar) block ends at
         the next blank line, rather than at the next closing `div` tag
 
