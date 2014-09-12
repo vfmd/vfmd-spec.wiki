@@ -23,10 +23,10 @@ be somewhat different:
 
  1. **Readability vs. ease-of-parsing**
 
-    One of CommonMark's [stated goals][CommonMark] is to make the syntax
-    "easier to parse".
+    One of CommonMark's [stated goals][CommonMark_goal] is to make
+    the syntax "easier to parse".
 
-    For vfmd, ease-of-parsing is [not a goal][vfmd_goals] at all and
+    For vfmd, ease-of-parsing is not a [goal][vfmd_goals] at all and
     that does not come in the way of designing the syntax. Readability,
     and behaving intuitively and consistently are prioritized over
     ease-of-parsing.
@@ -50,7 +50,7 @@ be somewhat different:
     constructs.
 
     vfmd [aims to provide a core-syntax-only-spec][vfmd_goals] that
-    enable different flavours to behave consistently for
+    enable different Markdown flavours to behave consistently for
     the core syntax constructs, while allowing them to diverge in
     their own specialized syntax constructs.
 
@@ -58,6 +58,7 @@ be somewhat different:
 [extra_talk_2]: http://talk.commonmark.org/t/115/8
 [extra_talk_ext]: http://talk.commonmark.org/category/extensions
 [vfmd_goals]: http://www.vfmd.org/introduction/#goals
+[CommonMark_goal]: http://commonmark.org/#how
 
 ## Similarities
 
