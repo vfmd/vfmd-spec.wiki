@@ -148,3 +148,69 @@ spec.
     `<em>foo <u>bar* baz</u></em>` and `*<p>foo</p>*` is output as is.
     vfmd chooses to ignore some Markdown styling instead of outputting
     invalid HTML.
+
+## Minor syntax differences
+
+These differences are "minor" in the sense that, in my assessment, each of
+these by itself doesn't require a significant change in one spec to make it
+behave like the other spec.
+
+### Block elements
+
+  - In CommonMark, ATX headers require a space between the "#" and the text, while
+    in vfmd, the space is optional.
+  - In CommonMark, one blank line ends a blockquote, two consecutive blank lines
+    end a list, but code blocks don't end on any number of blank lines.
+    In vfmd, two consecutive blank lines end a list / blockquote / code block.
+  - In vfmd list syntax, changing the number of spaces before/after the list
+    marker starts a new list; In CommonMark, the same list continues.
+  - In CommonMark, there's a special-cased rule for allowing the
+    first block of a list item to be a code block; In vfmd, there's no special
+    rule - this just can't be written using pure vfmd.
+  - CommonMark doesn't require a blank line to seprate a top-level
+    blockquote from the previous paragraph; vfmd does.
+  - CommonMark doesn't require a blank line to seprate a top-level
+    list from the previous paragraph; vfmd does.
+  - CommonMark recognizes HTML declarations, processing instructions
+    and CDATA, while vfmd doesn't - vfmd treats them as text
+  - The list of HTML tags that can start a HTML block are different
+    between CommonMark and vfmd
+  - In vfmd, HTML comments can contain blank lines, while in CommonMark,
+    such a blank line would end the block
+
+### Span elements
+
+  - CommonMark allows a link to contain another link label; vfmd doesn't.
+  - CommonMark doesn't allow the link URL to be broken across multiple
+    lines at all; vfmd allows it if the URL is enclosed in \<angle
+    brackets\>.
+  - CommonMark allows both inline and reference link titles to be
+    specified within parentheses instead of quotes; In vfmd, only
+    reference link titles can be specified within parentheses.
+  - CommonMark processes the alt text of images as Markdown (not sure if
+    this is a bug in the spec or intentional), so
+    `![*foo*](url)` becomes `<img src="url"
+    alt="&lt;em&gt;foo&lt;/em&gt;" />`; In vfmd, the alt text is
+    preserved as is, so the output is `<img src="url" alt="*foo*" />`.
+  - CommonMark collapses interior whitespace in code spans into a single
+    space; vfmd doesn't.
+  - While looking for URLs to be auto-linked, CommonMark has a whitelist of
+    schemes that are detected as automatic links; vfmd just looks for any
+    text matching a generic `scheme://path` pattern.
+  - While looking for email addresses to be auto-linked, CommonMark
+    recognizes only ASCII email addresses; vfmd also recognizes
+    international email addresses.
+  - In CommonMark, backslashes in URLs are escaping backslashes,
+    except autolinked URLs; In vfmd, backslashes in all URLs (whether
+    autolinked or otherwise) are literal non-escaping backslashes.
+  - CommonMark treats a backslash-newline as a substitute for
+    space-space-newline (i.e. as a hard line break); vfmd doesn't.
+
+### Encoding
+
+vfmd enforces UTF-8 encoding while CommonMark leaves it unspecified.
+
+However, certain aspects of the CommonMark spec (like link reference lookups)
+seem to require a Unicode-based encoding and knowing what the encoding is.
+So in practice, CommonMark implementations might have to enforce a
+Unicode-based encoding, or obtain the encoding as an input.
