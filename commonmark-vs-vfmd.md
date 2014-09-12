@@ -287,6 +287,8 @@ behave like the other spec.
     preserved as is, so the output is `<img src="url" alt="*foo*" />`.
   - CommonMark collapses interior whitespace in code spans into a single
     space; vfmd doesn't.
+  - vfmd detects and auto-links URLs of the form `scheme://path` without
+    having to enclose them in \<angle brackets\>; CommonMark doesn't.
   - While looking for URLs to be auto-linked, CommonMark has a whitelist of
     schemes that are detected as automatic links; vfmd just looks for any
     text matching a generic `scheme://path` pattern.
