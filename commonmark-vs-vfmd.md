@@ -92,12 +92,67 @@ spec.
     list][cm_lists], while in vfmd, they [apply to individual list
     items][vfmd_lists].
 
+    For example, consider:
+
+    ~~~
+    * One
+    * Two
+
+    * Three
+
+    * Four
+
+    * Five
+    * Six
+    ~~~
+
+    CommonMark considers the above _list_ to be "loose", and for HTML
+    output, wraps all list items in `<p>` tags.
+
+    vfmd considers only the _list items_ "Three" and "Four" to be
+    "loose", and wraps only those list items in `<p>` tags.
+
  2. **Start of HTML blocks:**
 
     CommonMark requires that HTML-block-starting tags (like `div`
     tags) be placed at the [start of a line][cm_html_block]; vfmd handles HTML block
     tags [anywhere in a line][vfmd_html_block], and includes any previous text as part
     of the block.
+
+    For example, consider:
+
+    ~~~
+    Some text and
+    then suddenly, a <div> *starts*
+
+    Inside the `div`, but separated by blank lines
+
+    </div>
+    ~~~
+
+    CommonMark treats the first chunk as a normal paragraph, and the
+    HTML output from CommonMark is not valid HTML:
+
+    ~~~
+    <p>Some text and
+    then suddenly, a <div> <em>starts</em></p>
+
+    <p>Inside the <code>div</code>, but separated by blank lines</p>
+
+    </div>
+    ~~~
+
+    vfmd recognises the `<div>` even if it's not at the start of the line,
+    and the HTML output from vfmd looks like:
+
+    ~~~
+    Some text and
+    then suddenly, a <div> *starts*
+
+    <p>Inside the <code>div</code>, but separated by blank lines</p>
+
+    </div>
+    ~~~
 
  3. **HTML blocks that can have blank lines:**
 
@@ -107,7 +162,42 @@ spec.
     elements specially, and [recommends][cm_html_blocks] using `&#10;`
     in place of a blank line within `pre` elements.
 
-    This is related to <http://talk.commonmark.org/t/139/>.
+    For example, for the input:
+
+    ~~~
+    <pre>
+    'Twas brillig, and the slithy toves
+        Did gyre and gimble in the wabe;
+
+    All mimsy were the borogoves,
+        And the mome raths outgrabe.
+    </pre>
+    ~~~
+
+    CommonMark outputs the HTML:
+
+    ~~~
+    <pre>
+    'Twas brillig, and the slithy toves
+        Did gyre and gimble in the wabe;
+    <p>All mimsy were the borogoves,
+    And the mome raths outgrabe.</p>
+    </pre>
+    ~~~
+
+    while vfmd outputs:
+
+    ~~~
+    <pre>
+    'Twas brillig, and the slithy toves
+        Did gyre and gimble in the wabe;
+
+    All mimsy were the borogoves,
+        And the mome raths outgrabe.
+    </pre>
+    ~~~
+
+    See also: <http://talk.commonmark.org/t/139/>.
 
 [cm_lists]: http://jgm.github.io/stmd/spec.html#lists
 [vfmd_lists]: http://www.vfmd.org/vfmd-spec/syntax/#lists
