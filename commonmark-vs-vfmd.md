@@ -262,6 +262,8 @@ behave like the other spec.
     blockquote from the previous paragraph; vfmd does.
   - CommonMark doesn't require a blank line to seprate a top-level
     list from the previous paragraph; vfmd does.
+  - In CommonMark, there's a new "1)" syntax for an ordered list, which
+    is absent in vfmd
   - CommonMark recognizes HTML declarations, processing instructions
     and CDATA, while vfmd doesn't - vfmd treats them as text
   - The list of HTML tags that can start a HTML block are different
