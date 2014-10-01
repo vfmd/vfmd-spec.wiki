@@ -246,6 +246,8 @@ These differences are "minor" in the sense that, in my assessment, each of
 these by itself doesn't require a significant change in one spec to make it
 behave like the other spec.
 
+Please note that this is not an exhaustive list.
+
 ### Block elements
 
   - In CommonMark, ATX headers require a space between the "#" and the text, while
