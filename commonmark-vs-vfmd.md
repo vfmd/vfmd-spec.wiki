@@ -218,14 +218,18 @@ spec.
 
     - **Nested emphasis of the same kind:**
 
-      In CommonMark, `*foo *bar**` is interpreted as em-within-em but
-      `**foo* bar*` is not - CommonMark sees it as normal text.  vfmd
-      treats both as em-within-em. The same difference can be seen
-      for the strong-within-strong scenario.
+      CommonMark is somewhat inconsistent in the treatment of em-within-em
+      and strong-within-strong emphasis:
 
-      Also, CommonMark treats any sequence of four or more "*"s or "_"s
-      as normal text. vfmd treats them as potential emphasis indicators
-      irrespective of how long they are.
+       - `*foo *bar**` is is em-within-em
+       - `**foo* bar*` is normal text without any emphasis
+
+      vfmd treats both the above as em-within-em.
+
+      The same difference can be seen for the strong-within-strong scenario
+      since CommonMark treats any sequence of four or more `*`s or `_`s
+      as normal text. vfmd treats `*` and `_` sequences as potential emphasis
+      indicators irrespective of how long they are.
 
  2. **Span-level HTML:**
 
