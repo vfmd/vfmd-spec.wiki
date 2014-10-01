@@ -234,15 +234,19 @@ spec.
  2. **Span-level HTML:**
 
     When handling span-level HTML, CommonMark recognizes HTML tags but
-    not HTML elements, so stuff like `*foo <u>bar* baz</u>*` (which
-    outputs `<em>foo <u>bar</em> baz</u>*`) and `*<p>foo</p>*` (which
-    outputs `<em><p>foo</p></em>`) result in invalid HTML output.
+    not HTML elements, resulting in some invalid HTML being output.
+
+    For example:
+
+     - `*foo <u>bar* baz</u>*` outputs `<em>foo <u>bar</em> baz</u>*`
+     - `*<p>foo</p>*` outputs `<em><p>foo</p></em>`
 
     vfmd recognizes span-level HTML elements and is aware of HTML
-    nesting rules, so `*foo <u>bar* baz</u>*` outputs
-    `<em>foo <u>bar* baz</u></em>` and `*<p>foo</p>*` is output as is.
-    vfmd chooses to ignore some Markdown styling instead of outputting
-    invalid HTML.
+    nesting rules. In the above cases, vfmd chooses to ignore some
+    Markdown styling over outputting invalid HTML.
+
+     - `*foo <u>bar* baz</u>*` outputs `<em>foo <u>bar* baz</u></em>`
+     - `*<p>foo</p>*` outputs `*<p>foo</p>*` itself
 
 ## Minor syntax differences
 
