@@ -3,8 +3,8 @@
 This page attempts to compare the syntaxes of [CommonMark] and [vfmd]
 from the perspective of a Markdown document writer. The background for
 this comparison is [this HackerNews conversation][HN] between John
-MacFarlane, the primary author of the [CommonMark] spec, and myself,
-the author of the [vfmd] spec.
+MacFarlane, the primary author of the [CommonMark] spec, and Roopesh
+Chander, the author of the [vfmd] spec.
 
 Here are links to the syntaxes being compared:
 [CommonMark][CommonMark syntax] and [vfmd][vfmd syntax].
