@@ -6,14 +6,19 @@ this comparison is [this HackerNews conversation][HN] between John
 MacFarlane, the primary author of the [CommonMark] spec, and Roopesh
 Chander, the author of the [vfmd] spec.
 
-Here are links to the syntaxes being compared:
-[CommonMark][CommonMark syntax] and [vfmd][vfmd syntax].
+This page compares the syntax specification of
+[CommonMark, version of 2014-09-19][archived CommonMark spec], and
+[vfmd,       version of 2014-06-16][archived vfmd spec].
+The CommonMark spec has had several editions since,
+and particularly does not list the 2014-09-19 version (named Version 2 at the time)
+as part of [CommonMark's current version history][CommonMark version history].
 
 [CommonMark]: http://commonmark.org
-[CommonMark syntax]: http://jgm.github.io/stmd/spec.html
+[archived CommonMark spec]: http://wayback.archive.org/web/20141015173041id_/http://jgm.github.io/stmd/spec.html
 [vfmd]: http://www.vfmd.org/
-[vfmd syntax]: http://www.vfmd.org/vfmd-spec/syntax/
+[archived vfmd spec]: https://github.com/vfmd/vfmd-spec/blob/c084378/specification.md#the-vfmd-specification
 [HN]: https://news.ycombinator.com/item?id=8267039
+[CommonMark version history]: http://spec.commonmark.org/
 
 ## Philosophy
 
